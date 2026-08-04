@@ -1,8 +1,8 @@
-import { config as muatEnv } from 'dotenv';
+import { config as loadEnv } from 'dotenv';
 import { defineConfig } from 'prisma/config';
 
-// Satu berkas .env untuk seluruh monorepo, letaknya di root repo.
-muatEnv({ path: '../../.env' });
+// .env ada di root repo, satu untuk seluruh monorepo.
+loadEnv({ path: '../../.env' });
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',

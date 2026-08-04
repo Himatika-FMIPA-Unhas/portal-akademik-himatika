@@ -1,18 +1,18 @@
 import { PrismaPg } from '@prisma/adapter-pg';
-import { config as muatEnv } from 'dotenv';
+import { config as loadEnv } from 'dotenv';
 import { PrismaClient } from '../generated/prisma/client';
-import { Bidang, Divisi, Jabatan, PeranSistem, Prodi, StatusKeanggotaan } from '../generated/prisma/enums';
+import { Bidang, Divisi, Jabatan, SystemRole, Prodi, MembershipStatus } from '../generated/prisma/enums';
 
-// Diperlukan saat seed dijalankan langsung, di luar prisma db seed.
-muatEnv({ path: '../../.env' });
+// Dibutuhkan saat seed dijalankan langsung, di luar prisma db seed.
+loadEnv({ path: '../../.env' });
 
-// Semua id ditulis eksplisit supaya hasil seed identik setiap kali dijalankan.
-// Nama, email, dan NIM di bawah ini fiktif, bukan data pengurus sungguhan.
-const VERSI_KEBIJAKAN = '2026-01';
+// Id ditulis eksplisit supaya hasilnya identik tiap kali dijalankan.
+// Nama, email, dan NIM fiktif.
+const POLICY_VERSION = '2026-01';
 
 const PERIODE = [
-  { id: 'periode-2025', tahun: 2025, mulai: '2025-02-01', selesai: '2026-01-31' },
-  { id: 'periode-2026', tahun: 2026, mulai: '2026-02-01', selesai: null },
+  { id: 'periode-2025', year: 2025, startsAt: '2025-02-01', endsAt: '2026-01-31' },
+  { id: 'periode-2026', year: 2026, startsAt: '2026-02-01', endsAt: null },
 ] as const;
 
 type Penugasan = {
@@ -24,12 +24,12 @@ type Penugasan = {
 
 type Anggota = {
   id: string;
-  nama: string;
+  name: string;
   nim: string;
   prodi: Prodi;
   angkatan: number;
-  status?: StatusKeanggotaan;
-  peranSistem?: PeranSistem;
+  status?: MembershipStatus;
+  systemRole?: SystemRole;
   penugasan?: Penugasan[];
 };
 
@@ -42,16 +42,16 @@ function pengurusAkademik(divisi: Divisi, jabatan: Jabatan = Jabatan.ANGGOTA): P
 const ANGGOTA: Anggota[] = [
   {
     id: 'user-admin',
-    nama: 'Administrator Portal',
+    name: 'Administrator Portal',
     nim: 'H011240001',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2024,
-    peranSistem: PeranSistem.SUPERADMIN,
+    systemRole: SystemRole.SUPERADMIN,
     penugasan: pengurusAkademik(Divisi.PORTAL),
   },
   {
     id: 'user-ketua-umum',
-    nama: 'Ketua Umum',
+    name: 'Ketua Umum',
     nim: 'H011230001',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2023,
@@ -66,16 +66,16 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-koordinator-akademik',
-    nama: 'Koordinator Bidang Akademik',
+    name: 'Koordinator Bidang Akademik',
     nim: 'H011240002',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2024,
     penugasan: pengurusAkademik(Divisi.TANPA_DIVISI, Jabatan.KOORDINATOR),
   },
   {
-    // Satu orang bisa memegang dua peran sekaligus, sebagaimana struktur asli.
+    // Dua peran sekaligus, seperti di struktur asli.
     id: 'user-sekretaris-akademik',
-    nama: 'Sekretaris Bidang Akademik',
+    name: 'Sekretaris Bidang Akademik',
     nim: 'H011240003',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2024,
@@ -86,7 +86,7 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-akademik-adik-matematika',
-    nama: 'Penanggung Jawab Akademik Adik Matematika',
+    name: 'Penanggung Jawab Akademik Adik Matematika',
     nim: 'H011240004',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2024,
@@ -94,7 +94,7 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-lomba',
-    nama: 'Penanggung Jawab Lomba',
+    name: 'Penanggung Jawab Lomba',
     nim: 'H071240005',
     prodi: Prodi.SISTEM_INFORMASI,
     angkatan: 2024,
@@ -102,7 +102,7 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-beasiswa',
-    nama: 'Penanggung Jawab Beasiswa',
+    name: 'Penanggung Jawab Beasiswa',
     nim: 'H071240006',
     prodi: Prodi.SISTEM_INFORMASI,
     angkatan: 2024,
@@ -110,7 +110,7 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-ukt',
-    nama: 'Penanggung Jawab UKT',
+    name: 'Penanggung Jawab UKT',
     nim: 'H051240007',
     prodi: Prodi.AKTUARIA,
     angkatan: 2024,
@@ -118,7 +118,7 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-wisuda',
-    nama: 'Penanggung Jawab Wisuda',
+    name: 'Penanggung Jawab Wisuda',
     nim: 'H051240008',
     prodi: Prodi.AKTUARIA,
     angkatan: 2024,
@@ -126,7 +126,7 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-penghubung',
-    nama: 'Penghubung Departemen',
+    name: 'Penghubung Departemen',
     nim: 'H011240009',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2024,
@@ -134,16 +134,16 @@ const ANGGOTA: Anggota[] = [
   },
   {
     id: 'user-konten',
-    nama: 'Penanggung Jawab Konten',
+    name: 'Penanggung Jawab Konten',
     nim: 'H071240010',
     prodi: Prodi.SISTEM_INFORMASI,
     angkatan: 2024,
     penugasan: pengurusAkademik(Divisi.KONTEN),
   },
   {
-    // Penugasannya berada di periode yang sudah ditutup, jadi tidak lagi aktif.
+    // Periodenya sudah ditutup, jadi penugasannya tidak aktif.
     id: 'user-demisioner',
-    nama: 'Pengurus Demisioner',
+    name: 'Pengurus Demisioner',
     nim: 'H011220011',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2022,
@@ -156,24 +156,24 @@ const ANGGOTA: Anggota[] = [
       },
     ],
   },
-  { id: 'user-anggota-2025-a', nama: 'Anggota Matematika 2025', nim: 'H011250012', prodi: Prodi.MATEMATIKA, angkatan: 2025 },
-  { id: 'user-anggota-2025-b', nama: 'Anggota Sistem Informasi 2025', nim: 'H071250013', prodi: Prodi.SISTEM_INFORMASI, angkatan: 2025 },
-  { id: 'user-anggota-2025-c', nama: 'Anggota Aktuaria 2025', nim: 'H051250014', prodi: Prodi.AKTUARIA, angkatan: 2025 },
+  { id: 'user-anggota-2025-a', name: 'Anggota Matematika 2025', nim: 'H011250012', prodi: Prodi.MATEMATIKA, angkatan: 2025 },
+  { id: 'user-anggota-2025-b', name: 'Anggota Sistem Informasi 2025', nim: 'H071250013', prodi: Prodi.SISTEM_INFORMASI, angkatan: 2025 },
+  { id: 'user-anggota-2025-c', name: 'Anggota Aktuaria 2025', nim: 'H051250014', prodi: Prodi.AKTUARIA, angkatan: 2025 },
   {
     id: 'user-anggota-cuti',
-    nama: 'Anggota Sedang Cuti',
+    name: 'Anggota Sedang Cuti',
     nim: 'H011230015',
     prodi: Prodi.MATEMATIKA,
     angkatan: 2023,
-    status: StatusKeanggotaan.CUTI,
+    status: MembershipStatus.CUTI,
   },
   {
     id: 'user-alumni',
-    nama: 'Alumni Aktuaria',
+    name: 'Alumni Aktuaria',
     nim: 'H051210016',
     prodi: Prodi.AKTUARIA,
     angkatan: 2021,
-    status: StatusKeanggotaan.LULUS,
+    status: MembershipStatus.LULUS,
   },
 ];
 
@@ -183,9 +183,9 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   for (const periode of PERIODE) {
     const data = {
-      tahun: periode.tahun,
-      mulai: new Date(periode.mulai),
-      selesai: periode.selesai === null ? null : new Date(periode.selesai),
+      year: periode.year,
+      startsAt: new Date(periode.startsAt),
+      endsAt: periode.endsAt === null ? null : new Date(periode.endsAt),
     };
 
     await prisma.periode.upsert({
@@ -197,16 +197,16 @@ async function main() {
 
   for (const anggota of ANGGOTA) {
     const email = `${anggota.id.replace('user-', '')}@himatika.test`;
-    const status = anggota.status ?? StatusKeanggotaan.AKTIF;
-    const peranSistem = anggota.peranSistem ?? PeranSistem.USER;
+    const status = anggota.status ?? MembershipStatus.AKTIF;
+    const systemRole = anggota.systemRole ?? SystemRole.USER;
 
     await prisma.user.upsert({
       where: { id: anggota.id },
-      update: { email, nama: anggota.nama, peranSistem },
-      create: { id: anggota.id, email, nama: anggota.nama, peranSistem },
+      update: { email, name: anggota.name, systemRole },
+      create: { id: anggota.id, email, name: anggota.name, systemRole },
     });
 
-    const keanggotaan = {
+    const membership = {
       nim: anggota.nim,
       prodi: anggota.prodi,
       angkatan: anggota.angkatan,
@@ -215,18 +215,18 @@ async function main() {
 
     await prisma.membership.upsert({
       where: { userId: anggota.id },
-      update: keanggotaan,
-      create: { id: `membership-${anggota.id}`, userId: anggota.id, ...keanggotaan },
+      update: membership,
+      create: { id: `membership-${anggota.id}`, userId: anggota.id, ...membership },
     });
 
     await prisma.consentRecord.upsert({
       where: { id: `consent-${anggota.id}` },
-      update: { versiKebijakan: VERSI_KEBIJAKAN },
+      update: { policyVersion: POLICY_VERSION },
       create: {
         id: `consent-${anggota.id}`,
         userId: anggota.id,
-        versiKebijakan: VERSI_KEBIJAKAN,
-        disetujuiPada: new Date('2026-02-01'),
+        policyVersion: POLICY_VERSION,
+        consentedAt: new Date('2026-02-01'),
       },
     });
 
@@ -250,17 +250,17 @@ async function main() {
   const jumlah = {
     periode: await prisma.periode.count(),
     user: await prisma.user.count(),
-    keanggotaan: await prisma.membership.count(),
-    penugasan: await prisma.roleAssignment.count(),
-    persetujuan: await prisma.consentRecord.count(),
+    membership: await prisma.membership.count(),
+    roleAssignments: await prisma.roleAssignment.count(),
+    consents: await prisma.consentRecord.count(),
   };
 
   console.log('Seed selesai:', jumlah);
 }
 
 main()
-  .catch((galat: unknown) => {
-    console.error(galat);
+  .catch((error: unknown) => {
+    console.error(error);
     process.exitCode = 1;
   })
   .finally(() => prisma.$disconnect());

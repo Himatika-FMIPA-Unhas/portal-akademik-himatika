@@ -1,11 +1,14 @@
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
+
 -- CreateEnum
 CREATE TYPE "Prodi" AS ENUM ('MATEMATIKA', 'SISTEM_INFORMASI', 'AKTUARIA');
 
 -- CreateEnum
-CREATE TYPE "StatusKeanggotaan" AS ENUM ('AKTIF', 'CUTI', 'LULUS', 'NONAKTIF');
+CREATE TYPE "MembershipStatus" AS ENUM ('AKTIF', 'CUTI', 'LULUS', 'NONAKTIF');
 
 -- CreateEnum
-CREATE TYPE "PeranSistem" AS ENUM ('SUPERADMIN', 'USER');
+CREATE TYPE "SystemRole" AS ENUM ('SUPERADMIN', 'USER');
 
 -- CreateEnum
 CREATE TYPE "Bidang" AS ENUM ('PENGURUS_INTI', 'PENGADERAN', 'MINAT_DAN_BAKAT', 'KEROHANIAN_ISLAM', 'AKADEMIK_DAN_KEMAHASISWAAN', 'EKSTERNAL', 'KESEKRETARIATAN');
@@ -20,10 +23,10 @@ CREATE TYPE "Jabatan" AS ENUM ('KETUA_UMUM', 'SEKRETARIS_UMUM', 'BENDAHARA_UMUM'
 CREATE TABLE "User" (
     "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
-    "nama" TEXT NOT NULL,
-    "peranSistem" "PeranSistem" NOT NULL DEFAULT 'USER',
-    "dibuatPada" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "diubahPada" TIMESTAMP(3) NOT NULL,
+    "name" TEXT NOT NULL,
+    "systemRole" "SystemRole" NOT NULL DEFAULT 'USER',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
@@ -35,7 +38,7 @@ CREATE TABLE "Membership" (
     "nim" TEXT NOT NULL,
     "prodi" "Prodi" NOT NULL,
     "angkatan" INTEGER NOT NULL,
-    "status" "StatusKeanggotaan" NOT NULL DEFAULT 'AKTIF',
+    "status" "MembershipStatus" NOT NULL DEFAULT 'AKTIF',
 
     CONSTRAINT "Membership_pkey" PRIMARY KEY ("id")
 );
@@ -43,9 +46,9 @@ CREATE TABLE "Membership" (
 -- CreateTable
 CREATE TABLE "Periode" (
     "id" TEXT NOT NULL,
-    "tahun" INTEGER NOT NULL,
-    "mulai" TIMESTAMP(3) NOT NULL,
-    "selesai" TIMESTAMP(3),
+    "year" INTEGER NOT NULL,
+    "startsAt" TIMESTAMP(3) NOT NULL,
+    "endsAt" TIMESTAMP(3),
 
     CONSTRAINT "Periode_pkey" PRIMARY KEY ("id")
 );
@@ -66,9 +69,9 @@ CREATE TABLE "RoleAssignment" (
 CREATE TABLE "ConsentRecord" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
-    "versiKebijakan" TEXT NOT NULL,
-    "disetujuiPada" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "dicabutPada" TIMESTAMP(3),
+    "policyVersion" TEXT NOT NULL,
+    "consentedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "revokedAt" TIMESTAMP(3),
 
     CONSTRAINT "ConsentRecord_pkey" PRIMARY KEY ("id")
 );
@@ -86,7 +89,7 @@ CREATE UNIQUE INDEX "Membership_nim_key" ON "Membership"("nim");
 CREATE INDEX "Membership_prodi_angkatan_idx" ON "Membership"("prodi", "angkatan");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Periode_tahun_key" ON "Periode"("tahun");
+CREATE UNIQUE INDEX "Periode_year_key" ON "Periode"("year");
 
 -- CreateIndex
 CREATE INDEX "RoleAssignment_periodeId_bidang_divisi_idx" ON "RoleAssignment"("periodeId", "bidang", "divisi");
@@ -109,6 +112,6 @@ ALTER TABLE "RoleAssignment" ADD CONSTRAINT "RoleAssignment_periodeId_fkey" FORE
 -- AddForeignKey
 ALTER TABLE "ConsentRecord" ADD CONSTRAINT "ConsentRecord_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- Hanya boleh ada satu periode kepengurusan yang sedang berjalan.
--- Prisma tidak mendukung indeks parsial di schema.prisma, jadi ditulis manual.
-CREATE UNIQUE INDEX "Periode_berjalan_unik" ON "Periode" ((1)) WHERE "selesai" IS NULL;
+-- Hanya boleh ada satu periode berjalan. Prisma tidak mendukung indeks parsial
+-- di schema.prisma, jadi ditulis manual di sini.
+CREATE UNIQUE INDEX "Periode_berjalan_unik" ON "Periode" ((1)) WHERE "endsAt" IS NULL;
