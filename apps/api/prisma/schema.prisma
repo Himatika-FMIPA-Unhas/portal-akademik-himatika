@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Program studi yang dinaungi HIMATIKA FMIPA Unhas.
+enum Prodi {
+  MATEMATIKA
+  SISTEM_INFORMASI
+  AKTUARIA
+}
+
+enum StatusKeanggotaan {
+  AKTIF
+  CUTI
+  LULUS
+  NONAKTIF
+}
+
+/// Kewenangan platform, hanya untuk pengelola teknis portal.
+/// Bukan dasar otorisasi modul bisnis. Guard modul apa pun yang membaca
+/// nilai ini berarti batasnya sudah bocor, pakai RoleAssignment.
+enum PeranSistem {
+  SUPERADMIN
+  USER
+}
+
+/// Bidang pada struktur kepengurusan Badan Eksekutif.
+/// PENGURUS_INTI menampung ketua, sekretaris, dan bendahara umum yang
+/// tidak berada di bawah bidang mana pun.
+enum Bidang {
+  PENGURUS_INTI
+  PENGADERAN
+  MINAT_DAN_BAKAT
+  KEROHANIAN_ISLAM
+  AKADEMIK_DAN_KEMAHASISWAAN
+  EKSTERNAL
+  KESEKRETARIATAN
+}
+
+/// Pembagian kerja di dalam sebuah bidang.
+/// TANPA_DIVISI dipakai peran tingkat bidang dan pengurus inti, supaya
+/// kolom ini tidak pernah null dan unique constraint tetap bekerja.
+enum Divisi {
+  TANPA_DIVISI
+  AKADEMIK_ADIK
+  AKADEMIK_KAKAK
+  LOMBA
+  BEASISWA
+  UKT
+  WISUDA
+  PENGHUBUNG
+  KONTEN
+  PORTAL
+}
+
+enum Jabatan {
+  KETUA_UMUM
+  SEKRETARIS_UMUM
+  BENDAHARA_UMUM
+  KOORDINATOR
+  SEKRETARIS_BIDANG
+  ANGGOTA
+}
+
+/// Akun untuk masuk ke portal. Bisa ada tanpa keanggotaan, misalnya
+/// pembina atau alumni yang membantu memelihara portal.
+model User {
+  id          String      @id @default(uuid())
+  email       String      @unique
+  nama        String
+  peranSistem PeranSistem @default(USER)
+  dibuatPada  DateTime    @default(now())
+  diubahPada  DateTime    @updatedAt
+
+  keanggotaan Membership?
+  penugasan   RoleAssignment[]
+  persetujuan ConsentRecord[]
+}
+
+/// Keanggotaan HIMATIKA. Identitas institusional, terpisah dari akun
+/// karena jalur verifikasinya berbeda.
+model Membership {
+  id       String            @id @default(uuid())
+  userId   String            @unique
+  nim      String            @unique
+  prodi    Prodi
+  angkatan Int
+  status   StatusKeanggotaan @default(AKTIF)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([prodi, angkatan])
+}
+
+/// Satu periode kepengurusan. Kolom selesai boleh kosong karena tanggal
+/// berakhirnya belum ditentukan sampai pengurus berikutnya dilantik.
+/// Hanya boleh ada satu periode berjalan, dijamin indeks unik parsial
+/// yang ditambahkan lewat SQL pada berkas migrasi.
+model Periode {
+  id      String    @id @default(uuid())
+  tahun   Int       @unique
+  mulai   DateTime
+  selesai DateTime?
+
+  penugasan RoleAssignment[]
+}
+
+/// Penugasan seseorang pada sebuah periode kepengurusan. Satu orang bisa
+/// punya lebih dari satu baris, misalnya sekretaris bidang yang juga
+/// memegang salah satu divisi.
+model RoleAssignment {
+  id        String  @id @default(uuid())
+  userId    String
+  periodeId String
+  bidang    Bidang
+  divisi    Divisi  @default(TANPA_DIVISI)
+  jabatan   Jabatan
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  periode Periode @relation(fields: [periodeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, periodeId, bidang, divisi, jabatan])
+  @@index([periodeId, bidang, divisi])
+}
+
+/// Catatan persetujuan pemrosesan data pribadi. Wajib terisi sebelum
+/// portal menyimpan data sensitif seperti IPK dan tunggakan UKT.
+model ConsentRecord {
+  id             String    @id @default(uuid())
+  userId         String
+  versiKebijakan String
+  disetujuiPada  DateTime  @default(now())
+  dicabutPada    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
