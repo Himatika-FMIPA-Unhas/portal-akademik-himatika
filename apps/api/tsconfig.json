@@ -9,5 +9,5 @@
     "incremental": true,
     "types": ["node", "jest"]
   },
-  "include": ["src/**/*", "test/**/*"]
+  "include": ["src/**/*", "test/**/*", "prisma/**/*", "prisma.config.ts"]
 }
