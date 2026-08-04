@@ -1,0 +1,29 @@
+{
+  "name": "@himatika/web",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@himatika/contracts": "workspace:*",
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@himatika/config": "workspace:*",
+    "@tailwindcss/postcss": "^4.2.4",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^10.8.0",
+    "eslint-config-next": "16.2.12",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^5.9.3"
+  }
+}

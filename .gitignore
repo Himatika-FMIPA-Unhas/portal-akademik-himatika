@@ -6,6 +6,7 @@ out/
 coverage/
 .turbo/
 generated/
+*.tsbuildinfo
 
 .env
 .env.*
