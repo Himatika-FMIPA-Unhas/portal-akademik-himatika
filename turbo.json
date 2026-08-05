@@ -20,7 +20,9 @@
     },
     "test:e2e": {
       "dependsOn": ["^build"],
-      "cache": false
+      "cache": false,
+      // Turbo menyaring environment secara ketat, tanpa daftar ini validasi env nest gagal.
+      "env": ["DATABASE_URL", "REDIS_URL"]
     }
   }
 }
