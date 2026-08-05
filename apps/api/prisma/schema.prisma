@@ -1,6 +1,8 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  // Nest dan ts-jest berjalan di CommonJS, sedangkan bawaan generator adalah ESM.
+  moduleFormat = "cjs"
 }
 
 datasource db {

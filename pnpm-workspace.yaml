@@ -3,7 +3,11 @@ packages:
   - packages/*
 allowBuilds:
   '@prisma/engines': true
+  # Dependensi opsional dockerode, dipakai testcontainers. Build native tidak dibutuhkan.
+  cpu-features: false
   esbuild: true
   prisma: true
+  protobufjs: false
   sharp: true
+  ssh2: false
   unrs-resolver: true
