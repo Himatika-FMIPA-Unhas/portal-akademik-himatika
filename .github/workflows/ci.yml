@@ -31,6 +31,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm run format:check
+
       - run: pnpm turbo run build typecheck lint test
 
       - run: pnpm turbo run test:e2e

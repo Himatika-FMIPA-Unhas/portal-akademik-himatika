@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+coverage/
+generated/
+.turbo/
+pnpm-lock.yaml
+
+# Ditulis ulang oleh next build.
+next-env.d.ts

@@ -1,7 +1,14 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { config as loadEnv } from 'dotenv';
 import { PrismaClient } from '../generated/prisma/client';
-import { Bidang, Divisi, Jabatan, SystemRole, Prodi, MembershipStatus } from '../generated/prisma/enums';
+import {
+  Bidang,
+  Divisi,
+  Jabatan,
+  SystemRole,
+  Prodi,
+  MembershipStatus,
+} from '../generated/prisma/enums';
 
 // Dibutuhkan saat seed dijalankan langsung, di luar prisma db seed.
 loadEnv({ path: '../../.env' });
@@ -156,9 +163,27 @@ const ANGGOTA: Anggota[] = [
       },
     ],
   },
-  { id: 'user-anggota-2025-a', name: 'Anggota Matematika 2025', nim: 'H011250012', prodi: Prodi.MATEMATIKA, angkatan: 2025 },
-  { id: 'user-anggota-2025-b', name: 'Anggota Sistem Informasi 2025', nim: 'H071250013', prodi: Prodi.SISTEM_INFORMASI, angkatan: 2025 },
-  { id: 'user-anggota-2025-c', name: 'Anggota Aktuaria 2025', nim: 'H051250014', prodi: Prodi.AKTUARIA, angkatan: 2025 },
+  {
+    id: 'user-anggota-2025-a',
+    name: 'Anggota Matematika 2025',
+    nim: 'H011250012',
+    prodi: Prodi.MATEMATIKA,
+    angkatan: 2025,
+  },
+  {
+    id: 'user-anggota-2025-b',
+    name: 'Anggota Sistem Informasi 2025',
+    nim: 'H071250013',
+    prodi: Prodi.SISTEM_INFORMASI,
+    angkatan: 2025,
+  },
+  {
+    id: 'user-anggota-2025-c',
+    name: 'Anggota Aktuaria 2025',
+    nim: 'H051250014',
+    prodi: Prodi.AKTUARIA,
+    angkatan: 2025,
+  },
   {
     id: 'user-anggota-cuti',
     name: 'Anggota Sedang Cuti',

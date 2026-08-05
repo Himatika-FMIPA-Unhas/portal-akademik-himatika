@@ -1,0 +1,11 @@
+#!/bin/sh
+# Conventional commits. Hanya baris pertama yang diperiksa.
+pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9/-]+\))?!?: .+'
+
+if head -n 1 "$1" | grep -qE "$pattern"; then
+  exit 0
+fi
+
+echo "Pesan commit tidak sesuai conventional commits."
+echo "Contoh: feat(api): tambah endpoint periode"
+exit 1

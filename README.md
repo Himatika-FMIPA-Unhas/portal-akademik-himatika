@@ -4,11 +4,11 @@ Monorepo portal akademik HIMATIKA FMIPA Universitas Hasanuddin.
 
 ## Persyaratan
 
-| Kebutuhan | Versi |
-| --- | --- |
-| Node.js | sesuai `.nvmrc` |
-| pnpm | sesuai field `packageManager` pada `package.json` |
-| Docker | Docker Desktop dengan Compose V2 (`docker compose version`) |
+| Kebutuhan | Versi                                                       |
+| --------- | ----------------------------------------------------------- |
+| Node.js   | sesuai `.nvmrc`                                             |
+| pnpm      | sesuai field `packageManager` pada `package.json`           |
+| Docker    | Docker Desktop dengan Compose V2 (`docker compose version`) |
 
 ```bash
 nvm use
