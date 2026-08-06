@@ -1,4 +1,14 @@
-import { Bidang, Divisi, Jabatan, MembershipStatus, Prodi, SystemRole } from '@himatika/contracts';
+import {
+  Bidang,
+  Divisi,
+  Jabatan,
+  MembershipStatus,
+  OpportunityCategory,
+  ParticipationStatus,
+  Prodi,
+  PublicationStatus,
+  SystemRole,
+} from '@himatika/contracts';
 import * as prisma from '../generated/prisma/enums';
 
 // contracts tidak boleh mengimpor dari apps/api, jadi enum ditulis di dua tempat.
@@ -11,6 +21,9 @@ const pairs: Array<[string, readonly string[], Record<string, string>]> = [
   ['Bidang', Bidang.options, prisma.Bidang],
   ['Divisi', Divisi.options, prisma.Divisi],
   ['Jabatan', Jabatan.options, prisma.Jabatan],
+  ['OpportunityCategory', OpportunityCategory.options, prisma.OpportunityCategory],
+  ['PublicationStatus', PublicationStatus.options, prisma.PublicationStatus],
+  ['ParticipationStatus', ParticipationStatus.options, prisma.ParticipationStatus],
 ];
 
 describe('enum contracts dan schema.prisma', () => {
