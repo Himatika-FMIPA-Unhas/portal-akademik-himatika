@@ -1,0 +1,54 @@
+
+# ─────────────────────────────────────────────────────────────────────
+# <type>(<scope>): <subject>
+#
+# Subject   : maks 50 karakter, imperatif, huruf kecil, tanpa titik
+# Tes       : "If applied, this commit will <subject>"
+# ─────────────────────────────────────────────────────────────────────
+
+
+# ─── BODY ── wrap 72 kolom ──────────────────────────────────────────┤
+#
+# Jelaskan KENAPA, bukan BAGAIMANA. Diff sudah menunjukkan apa yang
+# berubah. Yang hilang dari diff: kondisi sebelumnya dan mengapa itu
+# bermasalah, alternatif yang ditolak beserta alasannya, konsekuensi
+# yang perlu diketahui pembaca berikutnya.
+#
+# Lewati body hanya untuk perubahan sepele (typo, bump dependency).
+# ────────────────────────────────────────────────────────────────────┤
+
+
+# ─── FOOTER ─────────────────────────────────────────────────────────
+#
+# BREAKING CHANGE: <deskripsi + jalur migrasi>   (tandai type dengan !)
+# Refs: #123
+# Closes: #456
+# ────────────────────────────────────────────────────────────────────
+
+
+# ─── TYPE ───────────────────────────────────────────────────────────
+#
+#   feat      fitur baru                                  -> MINOR
+#   fix       perbaikan bug                               -> PATCH
+#   perf      peningkatan performa                        -> PATCH
+#   docs      dokumentasi saja
+#   style     format/spasi, tanpa perubahan logika
+#   refactor  restrukturisasi tanpa mengubah perilaku
+#   test      menambah atau memperbaiki test
+#   build     build system, dependency, packaging
+#   ci        konfigurasi pipeline CI/CD
+#   chore     pekerjaan rutin lainnya
+#   revert    membatalkan commit sebelumnya
+#
+# Type dan scope SELALU Bahasa Inggris (dibaca oleh tooling).
+# Subject dan body: satu bahasa konsisten untuk seluruh repo.
+# ────────────────────────────────────────────────────────────────────
+
+
+# ─── CEK SEBELUM SIMPAN ─────────────────────────────────────────────
+#
+#   [ ] Satu commit = satu perubahan logis
+#   [ ] Subject tidak butuh kata "dan" agar lengkap
+#   [ ] Ada baris kosong antara subject, body, dan footer
+#   [ ] Repositori tetap bisa di-build pada commit ini
+# ────────────────────────────────────────────────────────────────────
