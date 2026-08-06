@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@11.18.0",
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks",
+    "prepare": "git config core.hooksPath .githooks && git config commit.template gitmessage",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",

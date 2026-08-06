@@ -1,11 +1,6 @@
 import { z } from 'zod';
 import { Bidang, Divisi, Jabatan, MembershipStatus, Prodi, SystemRole } from './enums';
-
-// Bukan z.uuid(): seed memakai id yang mudah dibaca.
-const id = z.string().min(1);
-
-// Terima Date maupun string ISO, supaya skema yang sama dipakai sebelum dan sesudah JSON.
-const timestamp = z.coerce.date();
+import { id, timestamp } from './primitives';
 
 export const userSchema = z.object({
   id,

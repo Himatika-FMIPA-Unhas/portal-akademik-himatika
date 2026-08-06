@@ -8,6 +8,9 @@ import {
   SystemRole,
   Prodi,
   MembershipStatus,
+  OpportunityCategory,
+  ParticipationStatus,
+  PublicationStatus,
 } from '../generated/prisma/enums';
 
 // Dibutuhkan saat seed dijalankan langsung, di luar prisma db seed.
@@ -202,6 +205,116 @@ const ANGGOTA: Anggota[] = [
   },
 ];
 
+// Tenggat dihitung relatif terhadap hari seed dijalankan, supaya data pengembangan
+// tetap punya campuran yang masih berlaku dan yang sudah lewat.
+function inDays(days: number): Date {
+  const date = new Date();
+  date.setUTCHours(23, 59, 0, 0);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date;
+}
+
+type Peserta = {
+  membershipId: string;
+  status: ParticipationStatus;
+  note?: string;
+};
+
+type Peluang = {
+  id: string;
+  title: string;
+  slug: string;
+  category: OpportunityCategory;
+  organizer: string;
+  description: string;
+  deadlineInDays: number;
+  registrationUrl?: string;
+  status: PublicationStatus;
+  createdById: string;
+  peserta?: Peserta[];
+};
+
+const PELUANG: Peluang[] = [
+  {
+    id: 'opportunity-gemastik',
+    title: 'Gemastik XIX Divisi Data Mining',
+    slug: 'gemastik-xix-divisi-data-mining',
+    category: OpportunityCategory.LOMBA,
+    organizer: 'Puspresnas',
+    description:
+      'Kompetisi mahasiswa bidang teknologi informasi. Pendaftaran tim maksimal tiga orang dengan satu dosen pembimbing.',
+    deadlineInDays: 21,
+    registrationUrl: 'https://example.test/gemastik',
+    status: PublicationStatus.TERBIT,
+    createdById: 'user-lomba',
+    peserta: [
+      { membershipId: 'membership-user-anggota-2025-a', status: ParticipationStatus.MENDAFTAR },
+      {
+        membershipId: 'membership-user-anggota-2025-b',
+        status: ParticipationStatus.LOLOS_SELEKSI,
+        note: 'Lolos tahap penyisihan wilayah.',
+      },
+    ],
+  },
+  {
+    id: 'opportunity-lomba-statistika',
+    title: 'Olimpiade Statistika Tingkat Wilayah Timur',
+    slug: 'olimpiade-statistika-tingkat-wilayah-timur',
+    category: OpportunityCategory.LOMBA,
+    organizer: 'Forum Statistika Indonesia Timur',
+    description: 'Babak penyisihan daring, babak final luring di Makassar.',
+    // Sudah lewat, tetapi masih berstatus terbit. Dipakai menguji aturan arsip di tampilan publik.
+    deadlineInDays: -14,
+    registrationUrl: 'https://example.test/olimpiade-statistika',
+    status: PublicationStatus.TERBIT,
+    createdById: 'user-lomba',
+    peserta: [
+      {
+        membershipId: 'membership-user-anggota-2025-c',
+        status: ParticipationStatus.JUARA,
+        note: 'Juara 2 kategori perorangan.',
+      },
+      { membershipId: 'membership-user-anggota-2025-a', status: ParticipationStatus.TIDAK_LOLOS },
+    ],
+  },
+  {
+    id: 'opportunity-beasiswa-unggulan',
+    title: 'Beasiswa Unggulan Kemendikbud 2026',
+    slug: 'beasiswa-unggulan-kemendikbud-2026',
+    category: OpportunityCategory.BEASISWA,
+    organizer: 'Kemendikbudristek',
+    description:
+      'Beasiswa penuh untuk mahasiswa berprestasi. Wajib melampirkan transkrip dan esai.',
+    deadlineInDays: 45,
+    registrationUrl: 'https://example.test/beasiswa-unggulan',
+    status: PublicationStatus.TERBIT,
+    createdById: 'user-beasiswa',
+  },
+  {
+    id: 'opportunity-beasiswa-internal',
+    title: 'Bantuan Pendidikan Alumni Himatika',
+    slug: 'bantuan-pendidikan-alumni-himatika',
+    category: OpportunityCategory.BEASISWA,
+    organizer: 'Ikatan Alumni Himatika FMIPA Unhas',
+    description: 'Bantuan sekali cair untuk anggota aktif yang sedang mengalami kendala biaya.',
+    deadlineInDays: 3,
+    status: PublicationStatus.DRAFT,
+    createdById: 'user-beasiswa',
+  },
+  {
+    id: 'opportunity-lomba-arsip',
+    title: 'Kompetisi Aktuaria Musim Panas 2025',
+    slug: 'kompetisi-aktuaria-musim-panas-2025',
+    category: OpportunityCategory.LOMBA,
+    organizer: 'Perusahaan Asuransi Fiktif',
+    description:
+      'Angkatan lalu. Disimpan sebagai arsip agar riwayat peluang tetap bisa ditelusuri.',
+    deadlineInDays: -180,
+    status: PublicationStatus.ARSIP,
+    createdById: 'user-beasiswa',
+  },
+];
+
 const adapter = new PrismaPg({ connectionString: process.env['DATABASE_URL'] });
 const prisma = new PrismaClient({ adapter });
 
@@ -272,12 +385,41 @@ async function main() {
     }
   }
 
+  for (const peluang of PELUANG) {
+    const { id, peserta, deadlineInDays, ...kolom } = peluang;
+    const data = { ...kolom, deadline: inDays(deadlineInDays), periodeId: 'periode-2026' };
+
+    await prisma.opportunity.upsert({
+      where: { id },
+      update: data,
+      create: { id, ...data },
+    });
+
+    for (const orang of peserta ?? []) {
+      await prisma.opportunityParticipation.upsert({
+        where: {
+          opportunityId_membershipId: { opportunityId: id, membershipId: orang.membershipId },
+        },
+        update: { status: orang.status, note: orang.note ?? null },
+        create: {
+          id: `participation-${id}-${orang.membershipId}`,
+          opportunityId: id,
+          membershipId: orang.membershipId,
+          status: orang.status,
+          note: orang.note ?? null,
+        },
+      });
+    }
+  }
+
   const jumlah = {
     periode: await prisma.periode.count(),
     user: await prisma.user.count(),
     membership: await prisma.membership.count(),
     roleAssignments: await prisma.roleAssignment.count(),
     consents: await prisma.consentRecord.count(),
+    opportunities: await prisma.opportunity.count(),
+    participations: await prisma.opportunityParticipation.count(),
   };
 
   console.log('Seed selesai:', jumlah);

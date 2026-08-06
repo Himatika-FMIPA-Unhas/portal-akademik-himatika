@@ -63,6 +63,24 @@ enum Jabatan {
   ANGGOTA
 }
 
+enum OpportunityCategory {
+  LOMBA
+  BEASISWA
+}
+
+enum PublicationStatus {
+  DRAFT
+  TERBIT
+  ARSIP
+}
+
+enum ParticipationStatus {
+  MENDAFTAR
+  LOLOS_SELEKSI
+  JUARA
+  TIDAK_LOLOS
+}
+
 /// Bisa ada tanpa Membership, misalnya pembina atau alumni yang ikut memelihara portal.
 model User {
   id         String     @id @default(uuid())
@@ -75,6 +93,7 @@ model User {
   membership      Membership?
   roleAssignments RoleAssignment[]
   consents        ConsentRecord[]
+  opportunities   Opportunity[]
 }
 
 /// Identitas institusional. Terpisah dari User karena jalur verifikasinya berbeda.
@@ -86,7 +105,8 @@ model Membership {
   angkatan Int
   status   MembershipStatus @default(AKTIF)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user           User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  participations OpportunityParticipation[]
 
   @@index([prodi, angkatan])
 }
@@ -100,6 +120,7 @@ model Periode {
   endsAt   DateTime?
 
   roleAssignments RoleAssignment[]
+  opportunities   Opportunity[]
 }
 
 /// Satu orang bisa punya beberapa baris, misalnya sekretaris bidang yang
@@ -131,4 +152,51 @@ model ConsentRecord {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+/// Info lomba dan beasiswa. Tenggat wajib terisi karena tampilan publik
+/// memakainya untuk memisahkan yang masih berlaku dari yang sudah lewat.
+model Opportunity {
+  id              String              @id @default(uuid())
+  title           String
+  slug            String              @unique
+  category        OpportunityCategory
+  organizer       String
+  description     String
+  deadline        DateTime
+  registrationUrl String?
+  posterUrl       String?
+  status          PublicationStatus   @default(DRAFT)
+  periodeId       String
+  createdById     String
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  // Restrict, bukan Cascade: baris ini catatan kegiatan, tidak ikut hilang saat
+  // penulisnya dihapus atau periodenya dibereskan.
+  periode        Periode                    @relation(fields: [periodeId], references: [id], onDelete: Restrict)
+  createdBy      User                       @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  participations OpportunityParticipation[]
+
+  @@index([status, deadline])
+  @@index([category, status])
+  @@index([periodeId])
+}
+
+/// Menempel ke Membership, bukan User, karena yang dicatat fakta keanggotaan.
+/// Konsekuensinya pembina dan alumni tanpa Membership tidak bisa didata di sini.
+model OpportunityParticipation {
+  id            String              @id @default(uuid())
+  opportunityId String
+  membershipId  String
+  status        ParticipationStatus @default(MENDAFTAR)
+  note          String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  membership  Membership  @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([opportunityId, membershipId])
+  @@index([membershipId, status])
 }

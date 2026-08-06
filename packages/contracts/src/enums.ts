@@ -49,3 +49,13 @@ export const Jabatan = z.enum([
   'ANGGOTA',
 ]);
 export type Jabatan = z.infer<typeof Jabatan>;
+
+export const OpportunityCategory = z.enum(['LOMBA', 'BEASISWA']);
+export type OpportunityCategory = z.infer<typeof OpportunityCategory>;
+
+// Dipakai lintas modul, bukan hanya Opportunity.
+export const PublicationStatus = z.enum(['DRAFT', 'TERBIT', 'ARSIP']);
+export type PublicationStatus = z.infer<typeof PublicationStatus>;
+
+export const ParticipationStatus = z.enum(['MENDAFTAR', 'LOLOS_SELEKSI', 'JUARA', 'TIDAK_LOLOS']);
+export type ParticipationStatus = z.infer<typeof ParticipationStatus>;
