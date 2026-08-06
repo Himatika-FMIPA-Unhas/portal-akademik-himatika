@@ -1,11 +1,14 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import {
+  can,
   isPeriodeActive,
+  OpportunityCategory,
   publicOpportunitySchema,
   type CreateOpportunity,
   type OpportunityFilter,
@@ -13,6 +16,7 @@ import {
   type UpdateOpportunity,
 } from '@himatika/contracts';
 import type { Opportunity } from '../../generated/prisma/client';
+import type { CurrentActor } from '../authorization/actor.service';
 import { OpportunityRepository, type OpportunityPage } from './opportunity.repository';
 
 const MAX_SLUG_ATTEMPTS = 50;
@@ -37,7 +41,9 @@ export function slugify(title: string): string {
 export class OpportunityService {
   constructor(private readonly repository: OpportunityRepository) {}
 
-  async create(input: CreateOpportunity, createdById: string): Promise<Opportunity> {
+  async create(input: CreateOpportunity, actor: CurrentActor): Promise<Opportunity> {
+    this.requireCategory(actor, input.category);
+
     const periode = await this.repository.findOngoingPeriode();
 
     if (periode === null || !isPeriodeActive(periode)) {
@@ -54,7 +60,7 @@ export class OpportunityService {
       registrationUrl: input.registrationUrl ?? null,
       posterUrl: input.posterUrl ?? null,
       periodeId: periode.id,
-      createdById,
+      createdById: actor.id,
     });
   }
 
@@ -63,14 +69,33 @@ export class OpportunityService {
   //
   // slug tidak ikut berubah saat judul diperbaiki, karena tautan yang sudah
   // tersebar di grup dan media sosial harus tetap hidup.
-  async update(id: string, input: UpdateOpportunity): Promise<Opportunity> {
-    await this.requireById(id);
+  async update(id: string, input: UpdateOpportunity, actor: CurrentActor): Promise<Opportunity> {
+    const existing = await this.requireById(id);
+
+    this.requireCategory(actor, existing.category);
+
+    // Memindahkan lomba jadi beasiswa sama dengan menyerahkannya ke divisi lain,
+    // jadi kategori tujuan harus ada dalam wewenang yang sama.
+    if (input.category !== undefined) {
+      this.requireCategory(actor, input.category);
+    }
 
     return this.repository.update(id, input);
   }
 
-  list(filter: OpportunityFilter): Promise<OpportunityPage> {
-    return this.repository.list(filter);
+  // Panel pengurus hanya menampilkan kategori yang memang jadi urusan divisinya.
+  // Penyaringan dilakukan di kueri, bukan setelah baris diambil, supaya nomor
+  // halaman dan totalnya tetap benar.
+  list(filter: OpportunityFilter, actor: CurrentActor): Promise<OpportunityPage> {
+    const wewenang = OpportunityCategory.options.filter((category) =>
+      can(actor, 'manage', { category }),
+    );
+    const diminta =
+      filter.category === undefined
+        ? wewenang
+        : wewenang.filter((category) => category === filter.category);
+
+    return this.repository.list(filter, diminta);
   }
 
   // status dari klien sengaja ditimpa, bukan divalidasi. Endpoint publik tidak
@@ -101,6 +126,12 @@ export class OpportunityService {
     }
 
     return row;
+  }
+
+  private requireCategory(actor: CurrentActor, category: OpportunityCategory): void {
+    if (!can(actor, 'manage', { category })) {
+      throw new ForbiddenException('Divisi Anda tidak mengelola kategori ini.');
+    }
   }
 
   private async reserveSlug(title: string): Promise<string> {

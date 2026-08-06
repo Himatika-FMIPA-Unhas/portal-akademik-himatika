@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { OpportunityFilter } from '@himatika/contracts';
+import type { OpportunityCategory, OpportunityFilter } from '@himatika/contracts';
 import type { Opportunity, Periode } from '../../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -34,9 +34,14 @@ export type OpportunityPage = {
 export class OpportunityRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async list(filter: OpportunityFilter): Promise<OpportunityPage> {
+  // categories adalah batas yang ditambahkan pemanggil, bukan permintaan pengguna.
+  // Daftar kosong berarti tidak ada kategori yang boleh dilihat, dan hasilnya nihil.
+  async list(
+    filter: OpportunityFilter,
+    categories?: readonly OpportunityCategory[],
+  ): Promise<OpportunityPage> {
     const where = {
-      category: filter.category,
+      category: categories === undefined ? filter.category : { in: [...categories] },
       status: filter.status,
       ...(filter.search === undefined
         ? {}
