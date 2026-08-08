@@ -1,24 +1,239 @@
 @import 'tailwindcss';
 
+/* ============================================================
+   HIMATIKA FMIPA Unhas - Portal Akademik
+   Design tokens. Satu deklarasi per token lewat light-dark().
+   Basis spacing 4px. Radius default 6px. Tanpa gradient.
+   Seluruh pasangan teks terverifikasi minimal WCAG AA.
+   ============================================================ */
+
+/* light-dark() memilih nilai dari color-scheme, jadi palet gelap tidak perlu
+   ditulis ulang. data-theme hanya menggeser color-scheme, tidak menyalin token. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  /* --- Typography ---
+     Lima peran padat untuk panel pengurus, dua peran baca untuk halaman anggota.
+     Tailwind memancarkannya sebagai satu utility lengkap: text-title sudah membawa
+     ukuran, tinggi baris, bobot, dan tracking sekaligus. */
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Judul beranda, artikel, dan panduan. Hanya untuk permukaan anggota. */
+  --text-display: clamp(1.75rem, 1.15rem + 2.6vw, 2.5rem);
+  --text-display--line-height: 1.15;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-title--font-weight: 600;
+  --text-title--letter-spacing: -0.02em;
+
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.4;
+  --text-heading--font-weight: 600;
+  --text-heading--letter-spacing: -0.011em;
+
+  /* Teks mengalir yang dibaca lama: e-book, panduan, konsultasi, bank soal.
+     Tidak dipakai di panel pengurus. */
+  --text-read: 1rem;
+  --text-read--line-height: 1.7;
+  --text-read--font-weight: 400;
+  --text-read--letter-spacing: 0em;
+
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.55;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: 0em;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: -0.003em;
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.3;
+  --text-micro--font-weight: 600;
+  --text-micro--letter-spacing: 0.05em;
+
+  /* --- Spacing ---
+     Satu nilai basis. Tailwind menurunkan seluruh skala kelipatan 4px darinya:
+     p-1 = 4px, p-4 = 16px, gap-6 = 24px. */
+  --spacing: 4px;
+
+  /* --- Radius --- */
+  --radius-sm: 4px; /* hanya elemen di bawah 24px: checkbox, tag mikro */
+  --radius-md: 6px; /* default */
+  --radius-full: 999px; /* hanya pill dan avatar */
+
+  /* --- Warna ---
+     Urutan light-dark(terang, gelap). Rasio dalam komentar dihitung terhadap
+     latar tempat token itu benar-benar dipakai, bukan hanya terhadap kanvas. */
+
+  --color-bg: light-dark(#ffffff, #0b0c0e);
+  --color-surface: light-dark(#f6f7f8, #14161a); /* baris zebra, header tabel */
+  --color-surface-raised: light-dark(#ffffff, #191c21); /* card, popover, modal */
+  --color-surface-hover: light-dark(#f0f1f3, #1e2127);
+
+  --color-border: light-dark(#e3e4e7, #262930); /* garis pemisah, dekoratif */
+  --color-border-strong: light-dark(#cfd1d6, #363a43); /* pemisah struktural */
+  /* Batas komponen interaktif. WCAG 1.4.11 menuntut 3:1, dan dua token di atas
+     tidak mencapainya. Nilai ini lolos di bg, surface, dan surface-hover. */
+  --color-border-input: light-dark(#85898f, #686d78); /* 3.52 / 3.28 / 3.11 */
+
+  --color-text: light-dark(#17181b, #f2f3f5); /* 17.75 / 17.62 */
+  --color-text-secondary: light-dark(#52555c, #a5aab3); /* 7.47 / 8.39 */
+  /* Tetap AA di atas baris ter-hover, bukan hanya di atas kanvas. */
+  --color-text-muted: light-dark(#666a71, #828892); /* 4.81 / 4.52 di surface-hover */
+  --color-text-inverted: light-dark(#ffffff, #0b0c0e);
+
+  /* Merah HIMATIKA. Aksi utama saja. Di mode gelap merah pekat mustahil mencapai
+     kontras yang layak, jadi ia melunak jadi salmon. Itu konsekuensi fisika. */
+  --color-accent: light-dark(#8c1c1c, #ff9a90); /* 9.14 / 9.58 */
+  --color-accent-hover: light-dark(#711616, #ffb3a8);
+  --color-accent-fg: light-dark(#ffffff, #0b0c0e); /* 9.14 / 9.58 di atas accent */
+  /* Latar badge. Bukan penanda baris terpilih: lihat aturan Satu Isyarat di DESIGN.md. */
+  --color-accent-subtle: light-dark(#faeceb, #26100e);
+  --color-accent-border: light-dark(#ecc9c5, #5c2620);
+  --color-accent-text: light-dark(#6f1616, #ffb3a8); /* 10.13 / 10.55 di accent-subtle */
+
+  --color-success: light-dark(#0f6b40, #3ecf8e); /* UKT lunas, verifikasi selesai */
+  --color-success-subtle: light-dark(#e7f4ed, #0e1f18);
+  --color-success-border: light-dark(#bfdfcd, #1e4435);
+  --color-success-fg: light-dark(#ffffff, #0b0c0e); /* 6.57 / 9.80 */
+
+  --color-warning: light-dark(#8a5300, #e9a33c); /* tenggat dekat, menunggu verifikasi */
+  --color-warning-subtle: light-dark(#fdf3e3, #211809);
+  --color-warning-border: light-dark(#ecd7ac, #4a3617);
+  --color-warning-fg: light-dark(#ffffff, #0b0c0e); /* 6.33 / 9.10 */
+
+  /* Mode gelap memakai merah pekat, bukan merah menyala. Salmon dan merah menyala
+     terbaca sebagai satu keluarga, sehingga tombol hapus tampak seperti varian
+     tombol utama. Nilai ini menjauhkannya dari accent sekaligus dari warning. */
+  --color-danger: light-dark(#c2261a, #e8483a); /* 5.86 / 5.05 */
+  --color-danger-subtle: light-dark(#fdeae4, #2b0d09);
+  --color-danger-border: light-dark(#f6c4b6, #5e2418);
+  --color-danger-fg: light-dark(#ffffff, #0b0c0e); /* 5.86 / 5.05 */
+
+  --color-info: light-dark(#1a6699, #5cb4ef); /* catatan netral, status antrean */
+  --color-info-subtle: light-dark(#e8f3fa, #0c1a24);
+  --color-info-border: light-dark(#bfd9ea, #1e3b52);
+  --color-info-fg: light-dark(#ffffff, #0b0c0e); /* 6.17 / 8.60 */
+
+  /* Nonaktif tetap harus terbaca. 3:1 di atas latar nonaktifnya sendiri. */
+  --color-disabled-surface: light-dark(#f0f1f3, #191c21);
+  --color-disabled-text: light-dark(#85898f, #666b74); /* 3.11 / 3.19 */
+  --color-disabled-border: light-dark(#e3e4e7, #262930);
+
+  --color-overlay: light-dark(rgb(23 24 27 / 0.35), rgb(0 0 0 / 0.6));
+
+  /* --- Elevation ---
+     Border dulu. Shadow hanya untuk lapisan yang benar-benar melayang.
+     Di mode gelap shadow nyaris tak terbaca, jadi border yang menanggung bentuk. */
+  --shadow-sm: 0 1px 2px 0 var(--shadow-tint-soft);
+  --shadow-md: 0 4px 12px -2px var(--shadow-tint-key), 0 2px 4px -2px var(--shadow-tint-fill);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0.3, 1);
+
+  /* --- Lebar baca dan kontainer --- */
+  --container-prose: 68ch; /* ukuran baris nyaman untuk teks mengalir */
+  --container-content: 1120px;
+  --container-wide: 1440px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Token yang tidak punya namespace di Tailwind. Dipakai lewat var(). */
+:root {
+  --shadow-tint-soft: light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4));
+  --shadow-tint-key: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.55));
+  --shadow-tint-fill: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.35));
+
+  /* Warna cincin dalam pada fokus. Disetel ulang oleh komponen yang duduk di
+     atas surface lain, supaya cincinnya tidak menempelkan halo warna kanvas. */
+  --focus-ring-offset: var(--color-bg);
+  --focus-ring: 0 0 0 2px var(--focus-ring-offset), 0 0 0 4px var(--color-accent);
+
+  --duration: 120ms; /* hover, tekan, ganti warna */
+  --duration-slow: 220ms; /* sheet, drawer, modal masuk */
+
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-popover: 50;
+  --z-toast: 60;
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Kolom rupiah, IPK, SKS, dan tenggat harus rata secara vertikal. */
+  table,
+  .tnum,
+  input[type='number'] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* Warna saja tidak cukup membedakan link dari teks di sekitarnya: rasionya
+     hanya 1.94:1, di bawah ambang 3:1 WCAG 1.4.1. Garis bawah jadi bawaan.
+     Navigasi dan tombol mematikannya lewat utility no-underline. */
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: from-font;
+  }
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* outline transparan, bukan outline: none. Mode kontras paksa Windows membuang
+     box-shadow dan menghormati none, sehingga fokus akan hilang sama sekali.
+     Radius sengaja tidak disetel di sini supaya pill dan checkbox tidak berubah
+     bentuk saat difokus. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+  }
+
+  :where(button, input, select, textarea):disabled {
+    background-color: var(--color-disabled-surface);
+    border-color: var(--color-disabled-border);
+    color: var(--color-disabled-text);
+    cursor: not-allowed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
