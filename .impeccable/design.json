@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-09T00:00:00.000Z",
+  "title": "Design System: Portal Akademik HIMATIKA",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Merah Stempel",
+        "canonical": "light-dark(#8c1c1c, #ff9a90)",
+        "tonalRamp": [
+          "#340000",
+          "#570000",
+          "#7c040d",
+          "#a0312d",
+          "#c6544c",
+          "#ec766c",
+          "#f8aea6",
+          "#ffe2dc"
+        ]
+      },
+      "accent-subtle": {
+        "role": "primary",
+        "displayName": "Merah Arsip",
+        "canonical": "light-dark(#faeceb, #26100e)",
+        "tonalRamp": [
+          "#2e0000",
+          "#500000",
+          "#731b19",
+          "#973c37",
+          "#bb5d55",
+          "#e07f75",
+          "#f0b2ab",
+          "#ffe4df"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "light-dark(#17181b, #f2f3f5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232427",
+          "#3e4043",
+          "#5c5d61",
+          "#7c7d81",
+          "#9d9ea2",
+          "#c3c4c6",
+          "#eeeef0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Kertas Bergaris",
+        "canonical": "light-dark(#f6f7f8, #14161a)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232425",
+          "#3f4041",
+          "#5d5e5e",
+          "#7c7d7e",
+          "#9d9e9f",
+          "#c3c4c5",
+          "#eeeeef"
+        ]
+      },
+      "border-input": {
+        "role": "neutral",
+        "displayName": "Garis Kolom",
+        "canonical": "light-dark(#85898f, #686d78)",
+        "tonalRamp": [
+          "#090b0f",
+          "#212429",
+          "#3c4045",
+          "#5a5e63",
+          "#7a7e83",
+          "#9b9fa5",
+          "#c2c4c8",
+          "#edeef1"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Lunas",
+        "canonical": "light-dark(#0f6b40, #3ecf8e)",
+        "tonalRamp": [
+          "#001500",
+          "#00310a",
+          "#004f26",
+          "#166f44",
+          "#3e9062",
+          "#62b283",
+          "#a3d1b3",
+          "#dbf7e4"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Mendekat",
+        "canonical": "light-dark(#8a5300, #e9a33c)",
+        "tonalRamp": [
+          "#250000",
+          "#441200",
+          "#643000",
+          "#864f00",
+          "#a86f2c",
+          "#cc904f",
+          "#e2bd97",
+          "#ffead4"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Lewat",
+        "canonical": "light-dark(#c2261a, #e8483a)",
+        "tonalRamp": [
+          "#3e0000",
+          "#640000",
+          "#8a0000",
+          "#b10903",
+          "#d83e2f",
+          "#ff6452",
+          "#ffa798",
+          "#ffded4"
+        ]
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "Catatan",
+        "canonical": "light-dark(#1a6699, #5cb4ef)",
+        "tonalRamp": [
+          "#000634",
+          "#002553",
+          "#004374",
+          "#156395",
+          "#3c84b8",
+          "#5fa6dd",
+          "#a1caec",
+          "#daf2ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Judul beranda, artikel, e-book, dan panduan. Hanya permukaan anggota."
+      },
+      "title": { "displayName": "Title", "purpose": "Judul halaman dan judul modal." },
+      "heading": { "displayName": "Heading", "purpose": "Judul bagian dan judul card." },
+      "read": {
+        "displayName": "Read",
+        "purpose": "Teks mengalir yang dibaca sampai selesai, dibatasi 68ch. Tidak dipakai di panel pengurus."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tingkat bawaan antarmuka, sel tabel, isian form."
+      },
+      "label": { "displayName": "Label", "purpose": "Label form, teks tombol, item navigasi." },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Header kolom tabel, badge, penanda status. Umumnya huruf besar."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Kode, NIM, dan pengenal yang dibaca karakter per karakter."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px 0 var(--shadow-tint-soft)",
+        "purpose": "Dudukan sangat halus untuk elemen sticky seperti header tabel yang menempel."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 4px 12px -2px var(--shadow-tint-key), 0 2px 4px -2px var(--shadow-tint-fill)",
+        "purpose": "Satu-satunya bayangan untuk lapisan melayang: dropdown, popover, modal, sheet."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px var(--focus-ring-offset), 0 0 0 4px var(--color-accent)",
+        "purpose": "Cincin fokus dua lapis. Lapisan dalam wajib disetel ulang di komponen yang berdiri di atas surface selain kanvas."
+      }
+    ],
+    "motion": [
+      { "name": "duration", "value": "120ms", "purpose": "Hover, tekan, dan perpindahan warna." },
+      {
+        "name": "duration-slow",
+        "value": "220ms",
+        "purpose": "Sheet, drawer, dan modal yang masuk."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0.3, 1)",
+        "purpose": "Satu-satunya easing sistem."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" },
+      { "name": "2xl", "value": "96rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tindakan utama. Paling banyak satu per layar.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Terbitkan peluang</button>",
+      "css": ".ds-btn { font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.003em; height: 36px; padding: 0 16px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; transition: background-color 120ms cubic-bezier(0.2,0,0.3,1), color 120ms cubic-bezier(0.2,0,0.3,1); } .ds-btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); } .ds-btn-primary { background: var(--color-accent); color: var(--color-accent-fg); } .ds-btn-primary:hover { background: var(--color-accent-hover); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Pilihan bawaan untuk hampir semua tombol. Netral, bergaris.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Simpan draf</button>",
+      "css": ".ds-btn-secondary { background: var(--color-surface-raised); color: var(--color-text); border-color: var(--color-border-input); } .ds-btn-secondary:hover { background: var(--color-surface-hover); }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Hanya pada langkah konfirmasi eksplisit, bukan pada pemicu di dalam baris tabel.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Hapus peluang</button>",
+      "css": ".ds-btn-danger { background: var(--color-danger); color: var(--color-danger-fg); } .ds-btn-danger:hover { filter: brightness(0.92); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Batas memakai Garis Kolom, bukan garis rambut, supaya mencapai 3:1.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Cari judul atau penyelenggara\" />",
+      "css": ".ds-input { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.55; height: 36px; padding: 0 12px; width: 100%; background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border-input); border-radius: 6px; transition: box-shadow 120ms cubic-bezier(0.2,0,0.3,1); } .ds-input::placeholder { color: var(--color-text-muted); } .ds-input:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); } .ds-input:disabled { background: var(--color-disabled-surface); border-color: var(--color-disabled-border); color: var(--color-disabled-text); cursor: not-allowed; }"
+    },
+    {
+      "name": "Category Badge",
+      "kind": "chip",
+      "refersTo": "badge-category",
+      "description": "Kategori peluang. Tidak pernah bisa diklik.",
+      "html": "<span class=\"ds-badge ds-badge-category\">BEASISWA</span><span class=\"ds-badge ds-badge-danger\">LEWAT TENGGAT</span>",
+      "css": ".ds-badge { display: inline-block; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 4px; margin-right: 8px; } .ds-badge-category { background: var(--color-accent-subtle); color: var(--color-accent-text); } .ds-badge-danger { background: var(--color-danger-subtle); color: var(--color-danger); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Datar saat diam. Bentuknya dibawa garis, bukan bayangan. Tidak pernah bersarang.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Beasiswa Unggulan Kemendikbud</h3><p class=\"ds-card-meta\">Tenggat 30 September 2026</p></div>",
+      "css": ".ds-card { background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 6px; padding: 16px; max-width: 340px; } .ds-card-title { font-family: var(--font-sans); font-size: 1.125rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.011em; color: var(--color-text); margin: 0 0 8px; } .ds-card-meta { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.55; color: var(--color-text-muted); margin: 0; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Item aktif adalah satu-satunya tempat aksen muncul di navigasi.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-item-active\" href=\"#\">Peluang</a><a class=\"ds-nav-item\" href=\"#\">Wisudawan</a><a class=\"ds-nav-item\" href=\"#\">Laporan</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 200px; } .ds-nav-item { display: block; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; line-height: 1.4; color: var(--color-text-secondary); padding: 8px 12px; border-radius: 6px; text-decoration: none; transition: background-color 120ms cubic-bezier(0.2,0,0.3,1); } .ds-nav-item:hover { background: var(--color-surface-hover); color: var(--color-text); } .ds-nav-item-active { background: var(--color-surface-hover); color: var(--color-text); box-shadow: inset 2px 0 0 var(--color-accent); } .ds-nav-item:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); }"
+    },
+    {
+      "name": "Table Row",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Baris terpilih ditandai latar netral dan checkbox, bukan tint merah.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Judul</th><th>Tenggat</th></tr></thead><tbody><tr><td>Lomba Statistika Nasional</td><td>12 Okt 2026</td></tr><tr class=\"ds-row-selected\"><td>Beasiswa Bank Indonesia</td><td>30 Sep 2026</td></tr></tbody></table>",
+      "css": ".ds-table { border-collapse: collapse; width: 100%; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.55; color: var(--color-text); font-variant-numeric: tabular-nums; } .ds-table th { background: var(--color-surface); color: var(--color-text-secondary); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--color-border); } .ds-table td { padding: 8px 12px; border-bottom: 1px solid var(--color-border); } .ds-table tbody tr:hover { background: var(--color-surface-hover); } .ds-row-selected { background: var(--color-surface-hover); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Buku Induk",
+    "overview": "Buku induk adalah daftar resmi sebuah organisasi: kertas bergaris, kolom angka yang rata, tulisan tangan yang rapi, dan satu stempel merah yang membuat halaman itu sah. Portal ini adalah buku induk HIMATIKA dalam bentuk layar. Ia menyimpan siapa anggotanya, periode kepengurusan mana yang berjalan, peluang apa yang terbit, dan siapa yang ikut. Nilainya terletak pada ketelitian catatannya, bukan pada hiasannya.\n\nKarena itu permukaannya tenang dan hampir seluruhnya netral. Struktur dibawa oleh garis rambut, bukan oleh kotak melayang. Angka dijajarkan supaya kolom IPK, rupiah UKT, dan tanggal tenggat bisa dibandingkan sekilas tanpa dibaca satu per satu. Merah HIMATIKA diperlakukan persis seperti stempel: jarang, disengaja, dan selalu berarti \"ini tindakan resmi\". Begitu merah muncul di dua tempat pada satu layar, keduanya kehilangan wibawa.\n\nSatu sistem ini melayani dua permukaan dengan sikap berbeda. Panel pengurus padat, kecil, dan berorientasi baris: alat kerja untuk orang yang membuka dua puluh baris sekaligus. Halaman anggota lebih lapang dan berorientasi paragraf: tempat orang membaca panduan atau deskripsi beasiswa sampai selesai di layar ponsel. Keduanya memakai palet, bentuk, dan aturan yang sama persis. Yang membedakan hanya kepadatan dan tingkat tipografi yang dipakai.",
+    "keyCharacteristics": [
+      "Netral hampir seluruhnya, dengan merah institusional yang langka dan bermakna.",
+      "Garis rambut mendefinisikan struktur; bayangan hanya untuk yang benar-benar melayang.",
+      "Angka selalu tabular, karena hampir semua data di sini berupa kolom yang dibandingkan.",
+      "Mode gelap setara mode terang, dinyatakan sekali lewat light-dark().",
+      "Satu palet, dua kepadatan: padat untuk pengurus, lapang untuk anggota.",
+      "Seluruh pasangan teks terverifikasi minimal WCAG AA di setiap latar tempat ia benar-benar berdiri."
+    ],
+    "rules": [
+      {
+        "name": "Aturan Satu Stempel",
+        "body": "Merah aksen muncul paling banyak sekali sebagai tindakan utama dalam satu layar. Tombol kedua memakai latar netral. Kelangkaannya itulah yang membuatnya berarti; dua stempel di satu halaman sama saja dengan tidak ada stempel.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Satu Isyarat",
+        "body": "Satu keadaan baris, satu isyarat. Baris terpilih ditandai latar netral Sentuhan ditambah checkbox terisi, tidak pernah dengan tint merah. Tint merah pucat adalah milik eksklusif bahaya. Tanpa aturan ini terpilih dan lewat tenggat akan tampak identik, karena warna brand dan warna bahaya sama-sama merah.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Status Bukan Hiasan",
+        "body": "Empat warna status hanya boleh menggambarkan keadaan data. Warna status tidak pernah dipakai untuk membedakan kategori, prodi, bidang, atau divisi. Untuk itu gunakan teks.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Dua Kecepatan",
+        "body": "Panel pengurus memakai Body 14px dan tidak pernah Read. Permukaan baca anggota memakai Read 16px dengan lebar baris dibatasi 68ch dan tidak pernah Body untuk teks mengalir.",
+        "section": "typography"
+      },
+      {
+        "name": "Aturan Angka Rata",
+        "body": "Setiap angka yang berdiri dalam kolom memakai font-variant-numeric: tabular-nums. IPK, SKS, rupiah UKT, dan tanggal tenggat harus bisa dibandingkan tanpa dibaca.",
+        "section": "typography"
+      },
+      {
+        "name": "Aturan Garis Dulu",
+        "body": "Kalau sebuah elemen bisa dijelaskan dengan garis, ia tidak boleh memakai bayangan. Bayangan disediakan untuk sesuatu yang bisa ditutup.",
+        "section": "elevation"
+      },
+      {
+        "name": "Aturan Bentuk Tetap",
+        "body": "Fokus keyboard tidak pernah mengubah bentuk. Cincin fokus digambar di luar elemen dan tidak menyentuh radius, sehingga tombol pill tetap pill dan checkbox tetap kotak kecil saat di-tab.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do pakai border-input untuk setiap batas komponen yang bisa disentuh. Garis rambut hanya untuk pemisah dekoratif.",
+      "Do batasi teks mengalir pada 68ch dan naikkan ke tipografi Read 16px di permukaan anggota.",
+      "Do setel ulang --focus-ring-offset di komponen yang berdiri di atas surface selain kanvas.",
+      "Do tandai baris terpilih dengan latar netral dan checkbox, dan sisakan tint merah untuk bahaya.",
+      "Do matikan garis bawah tautan hanya pada navigasi dan tombol, dan biarkan menyala di teks mengalir.",
+      "Do pakai .tnum pada angka apa pun yang berdiri dalam kolom di luar table.",
+      "Do nyatakan nilai baru sebagai satu token light-dark(), bukan sebagai dua blok tema."
+    ],
+    "donts": [
+      "Don't memakai outline: none pada keadaan fokus. Mode kontras paksa akan menghapus cincin bayangannya dan pemakai keyboard kehilangan jejak.",
+      "Don't menyetel border-radius di dalam aturan :focus-visible. Itu mengubah bentuk pill dan checkbox saat di-tab.",
+      "Don't menaruh dua tombol beraksen di satu layar.",
+      "Don't memakai warna status untuk membedakan kategori, prodi, bidang, atau divisi.",
+      "Don't menyarangkan card di dalam card.",
+      "Don't menambahkan gradient, glass, atau blur dekoratif. Sistem ini datar dan bergaris.",
+      "Don't memakai tipografi Body untuk teks yang dibaca sampai selesai, dan jangan memakai Read di dalam tabel.",
+      "Don't menyalin palet gelap sebagai blok terpisah. Duplikasi itu pernah ada dan salinannya diam-diam mengalahkan tombol tema karena spesifisitas."
+    ]
+  }
+}
